@@ -1,0 +1,54 @@
+
+
+
+//Importar dependencias
+import express from "express";
+import dotenv from "dotenv";
+import OpenAI from "openai";
+
+//Cargar configuracion (de api key)
+dotenv.config();
+
+//Cargar express
+const app = express();
+const PORT = process.env.PORT || 3000;
+
+//Servir el frontend (Carpeta que esta como publico)
+app.use("/", express.static("public"))
+
+//middleware para procesar jason
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
+
+//Crear una instancia de openai y pasar la api key
+const openai = new OpenAI({
+    apiKey: process.env.OPENAI_API_KEY
+});
+
+//definir las rutas para los endpoint / url
+app.post("/api/traducir", (req, res) => {
+
+    //Funcionalidad de trabajar con IA
+    const { texto, targetLang } = req.body;
+
+    const promptSystem1 = "Eres un traductor profesional";
+    const promptSystem2 = "Solo puedes responder una traduccion directa del texto que el usuario te envie." +
+        "cualquier otra respuesta o conversacion esta prohibida.";
+
+    const promptUser = `Traduce el siguiente texto al ${targetLang}: ${texto}`;
+
+    //LLamar al LLM o modelo de openai
+    return res.status(200).json({
+        message: "Hola soy una ruta en node.js",
+        contenido: req.body
+    })
+})
+
+
+
+//Servir el backend
+app.listen(PORT, () => {
+    console.log("Servidor corriendo correctamente en http//localhost:", + PORT);
+});
+
+
